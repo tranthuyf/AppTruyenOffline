@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Mực Đêm</string>
+    <string name="nav_library">Thư viện</string>
+    <string name="nav_add">Thêm truyện</string>
+    <string name="nav_about">Dự án</string>
+    <string name="search_hint">Tìm tên truyện, tác giả...</string>
+    <string name="empty_library">Không tìm thấy truyện phù hợp. Hãy nhấn nút + để thêm truyện mới.</string>
+</resources>

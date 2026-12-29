@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="md_bg">#F8F8F6</color>
+    <color name="md_surface">#FFFFFF</color>
+    <color name="md_text">#17181C</color>
+    <color name="md_muted">#5D636F</color>
+    <color name="md_border">#E4E4DF</color>
+    <color name="md_primary">#1F4E5F</color>
+    <color name="md_on_primary">#FFFFFF</color>
+    <color name="md_danger">#A93D32</color>
+    <color name="ic_launcher_background">#1F4E5F</color>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "Mực Đêm",
+  "description": "Ứng dụng đọc truyện offline trên Android và Web với tùy chỉnh giao diện đọc, lưu trữ cục bộ, trang thông tin tác giả và cấu hình xuất APK qua Android Studio / GitHub.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
