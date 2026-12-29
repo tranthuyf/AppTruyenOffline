@@ -341,6 +341,53 @@ public class StoryDatabaseHelper extends SQLiteOpenHelper {
         }
     }
 
+    /**
+     * Lưu nhanh một chương duy nhất mà không phải ghi lại toàn bộ các chương khác của truyện.
+     */
+    public void upsertChapter(@NonNull Chapter chapter) {
+        SQLiteDatabase db = getWritableDatabase();
+        db.beginTransaction();
+        try {
+            ContentValues cv = new ContentValues();
+            cv.put("id", chapter.getId());
+            cv.put("story_id", chapter.getStoryId());
+            cv.put("chapter_index", chapter.getIndex());
+            cv.put("title", chapter.getTitle());
+            cv.put("content", chapter.getContent());
+            db.insertWithOnConflict(TABLE_CHAPTERS, null, cv, SQLiteDatabase.CONFLICT_REPLACE);
+
+            ContentValues sv = new ContentValues();
+            sv.put("updated_at", System.currentTimeMillis());
+            db.update(TABLE_STORIES, sv, "id = ?", new String[]{chapter.getStoryId()});
+            db.setTransactionSuccessful();
+        } finally {
+            db.endTransaction();
+        }
+    }
+
+    /**
+     * Xóa nhanh một chương và cập nhật lại chỉ mục các chương còn lại.
+     */
+    public void deleteChapterAndReindex(@NonNull String storyId, @NonNull String chapterId) {
+        SQLiteDatabase db = getWritableDatabase();
+        db.beginTransaction();
+        try {
+            db.delete(TABLE_CHAPTERS, "id = ? AND story_id = ?", new String[]{chapterId, storyId});
+            List<Chapter> remaining = getChaptersForStory(storyId);
+            for (int i = 0; i < remaining.size(); i++) {
+                ContentValues cv = new ContentValues();
+                cv.put("chapter_index", i);
+                db.update(TABLE_CHAPTERS, cv, "id = ?", new String[]{remaining.get(i).getId()});
+            }
+            ContentValues sv = new ContentValues();
+            sv.put("updated_at", System.currentTimeMillis());
+            db.update(TABLE_STORIES, sv, "id = ?", new String[]{storyId});
+            db.setTransactionSuccessful();
+        } finally {
+            db.endTransaction();
+        }
+    }
+
     public void toggleFavorite(@NonNull String storyId, boolean isFavorite) {
         SQLiteDatabase db = getWritableDatabase();
         ContentValues values = new ContentValues();

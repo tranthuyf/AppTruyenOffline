@@ -102,7 +102,7 @@ export const DEFAULT_AUTHOR_PROFILE: AuthorProfile = {
   email: 'tranthuy0976863652@gmail.com',
   githubUrl: 'https://github.com/your-username/muc-dem-reader',
   bio: 'Đồ án xây dựng ứng dụng đọc truyện offline trên Android với khả năng tùy chỉnh giao diện đọc linh hoạt, quản lý truyện đã đăng và lưu trữ hoàn toàn cục bộ trên thiết bị.',
-  projectVersion: '1.1.0',
+  projectVersion: '1.2.0',
   license: 'MIT',
 };
 

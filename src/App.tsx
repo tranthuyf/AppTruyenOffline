@@ -173,6 +173,15 @@ export default function App() {
     setActiveTab('library');
   }, []);
 
+  const handleQuickPersistStory = useCallback(async (story: Story) => {
+    await saveStory(story);
+    setStories((prev) => {
+      const others = prev.filter((s) => s.id !== story.id);
+      return [story, ...others];
+    });
+    setEditingStory(story);
+  }, []);
+
   const handleRestoreSamples = useCallback(async () => {
     const restored = await restoreSampleStories();
     setStories(restored);
@@ -294,6 +303,7 @@ export default function App() {
             onSelectEditStory={setEditingStory}
             onDeleteStory={handleDeleteStory}
             onSaveStory={(story) => void handleSaveStory(story)}
+            onQuickPersistStory={handleQuickPersistStory}
             onCancel={() => {
               setEditingStory(null);
               setActiveTab('library');
