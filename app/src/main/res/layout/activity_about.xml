@@ -117,27 +117,46 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Bút danh / Nhóm"
+                    android:text="MSSV"
                     android:textColor="@color/md_muted"
                     android:textSize="11sp" />
 
                 <TextView
-                    android:id="@+id/tvAuthorPenName"
+                    android:id="@+id/tvAuthorStudentId"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="8dp"
+                    android:fontFamily="monospace"
                     android:textColor="@color/md_text"
-                    android:textSize="14sp" />
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Khu vực"
+                    android:text="Lớp"
                     android:textColor="@color/md_muted"
                     android:textSize="11sp" />
 
                 <TextView
-                    android:id="@+id/tvAuthorLocation"
+                    android:id="@+id/tvAuthorClass"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:fontFamily="monospace"
+                    android:textColor="@color/md_text"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Học phần"
+                    android:textColor="@color/md_muted"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/tvAuthorCourse"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="8dp"

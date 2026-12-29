@@ -23,7 +23,7 @@ import java.util.List;
 public class StoryDatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DATABASE_NAME = "muc_dem_offline.db";
-    private static final int DATABASE_VERSION = 1;
+    private static final int DATABASE_VERSION = 2;
 
     private static final String TABLE_STORIES = "stories";
     private static final String TABLE_CHAPTERS = "chapters";
@@ -48,6 +48,7 @@ public class StoryDatabaseHelper extends SQLiteOpenHelper {
                         "title TEXT NOT NULL, " +
                         "author TEXT NOT NULL, " +
                         "genre TEXT NOT NULL, " +
+                        "tags TEXT NOT NULL DEFAULT '', " +
                         "synopsis TEXT NOT NULL, " +
                         "is_favorite INTEGER NOT NULL DEFAULT 0, " +
                         "updated_at INTEGER NOT NULL" +
@@ -113,7 +114,8 @@ public class StoryDatabaseHelper extends SQLiteOpenHelper {
                         "Mỗi sáng mùa thu đặc sương, một chiếc thuyền gỗ mang đèn lồng vàng lại ghé ngang chờ những bức thư chưa kịp gửi.",
                         true,
                         now - 7_200_000L,
-                        2
+                        2,
+                        "Kỳ ảo, Trữ tình, Hoàn thành, Miền Bắc"
                 ),
                 new String[]{
                         "Chương 1: Chiếc đèn lồng lúc bình minh",
@@ -135,7 +137,8 @@ public class StoryDatabaseHelper extends SQLiteOpenHelper {
                         "Một góc phố yên tĩnh với những kệ sách gỗ chạm trần, tách trà chiều ấm và mảnh giấy đánh dấu trang của người xưa.",
                         false,
                         now - 86_400_000L,
-                        2
+                        2,
+                        "Đời thường, Chữa lành, Nhẹ nhàng, Tản văn"
                 ),
                 new String[]{
                         "Chương 1: Ô cửa chớp xanh buổi xế chiều",
@@ -157,7 +160,8 @@ public class StoryDatabaseHelper extends SQLiteOpenHelper {
                         "Giữa những cây cầu kính mờ sương của đô thị ven biển năm 2094, một kỹ sư tìm thấy kho lưu trữ truyện viết tay ngoại tuyến.",
                         false,
                         now - 172_800_000L,
-                        1
+                        1,
+                        "Viễn tưởng, Công nghệ, Tĩnh lặng, Truyện ngắn"
                 ),
                 new String[]{"Chương 1: Thư viện không cần sóng"},
                 new String[]{
@@ -175,7 +179,8 @@ public class StoryDatabaseHelper extends SQLiteOpenHelper {
                         "Trên đỉnh núi đá mây phủ, người giữ đình gỗ dùng chén trà nóng thay cho kiếm pháp để hóa giải ân oán cũ.",
                         false,
                         now - 259_200_000L,
-                        1
+                        1,
+                        "Kiếm hiệp, Cổ phong, Triết lý, Ngắn"
                 ),
                 new String[]{"Chương 1: Vị khách không mang kiếm"},
                 new String[]{
@@ -195,6 +200,7 @@ public class StoryDatabaseHelper extends SQLiteOpenHelper {
         sv.put("title", story.getTitle());
         sv.put("author", story.getAuthor());
         sv.put("genre", story.getGenre());
+        sv.put("tags", story.getTags());
         sv.put("synopsis", story.getSynopsis());
         sv.put("is_favorite", story.isFavorite() ? 1 : 0);
         sv.put("updated_at", story.getUpdatedAt());
@@ -217,8 +223,8 @@ public class StoryDatabaseHelper extends SQLiteOpenHelper {
 
         StringBuilder sql = new StringBuilder(
                 "SELECT s.id, s.title, s.author, s.genre, s.synopsis, s.is_favorite, s.updated_at, " +
-                        "(SELECT COUNT(*) FROM " + TABLE_CHAPTERS + " c WHERE c.story_id = s.id) AS chapter_count " +
-                        "FROM " + TABLE_STORIES + " s WHERE 1=1"
+                        "(SELECT COUNT(*) FROM " + TABLE_CHAPTERS + " c WHERE c.story_id = s.id) AS chapter_count, " +
+                        "s.tags FROM " + TABLE_STORIES + " s WHERE 1=1"
         );
         List<String> args = new ArrayList<>();
 
@@ -233,7 +239,8 @@ public class StoryDatabaseHelper extends SQLiteOpenHelper {
 
         if (query != null && !query.trim().isEmpty()) {
             String like = "%" + query.trim() + "%";
-            sql.append(" AND (s.title LIKE ? OR s.author LIKE ? OR s.genre LIKE ?)");
+            sql.append(" AND (s.title LIKE ? OR s.author LIKE ? OR s.genre LIKE ? OR s.tags LIKE ?)");
+            args.add(like);
             args.add(like);
             args.add(like);
             args.add(like);
@@ -251,7 +258,8 @@ public class StoryDatabaseHelper extends SQLiteOpenHelper {
                         cursor.getString(4),
                         cursor.getInt(5) == 1,
                         cursor.getLong(6),
-                        cursor.getInt(7)
+                        cursor.getInt(7),
+                        cursor.getString(8)
                 ));
             }
         }
@@ -262,8 +270,8 @@ public class StoryDatabaseHelper extends SQLiteOpenHelper {
     public Story getStoryById(@NonNull String storyId) {
         SQLiteDatabase db = getReadableDatabase();
         String sql = "SELECT s.id, s.title, s.author, s.genre, s.synopsis, s.is_favorite, s.updated_at, " +
-                "(SELECT COUNT(*) FROM " + TABLE_CHAPTERS + " c WHERE c.story_id = s.id) AS chapter_count " +
-                "FROM " + TABLE_STORIES + " s WHERE s.id = ? LIMIT 1";
+                "(SELECT COUNT(*) FROM " + TABLE_CHAPTERS + " c WHERE c.story_id = s.id) AS chapter_count, " +
+                "s.tags FROM " + TABLE_STORIES + " s WHERE s.id = ? LIMIT 1";
         try (Cursor cursor = db.rawQuery(sql, new String[]{storyId})) {
             if (cursor.moveToFirst()) {
                 return new Story(
@@ -274,7 +282,8 @@ public class StoryDatabaseHelper extends SQLiteOpenHelper {
                         cursor.getString(4),
                         cursor.getInt(5) == 1,
                         cursor.getLong(6),
-                        cursor.getInt(7)
+                        cursor.getInt(7),
+                        cursor.getString(8)
                 );
             }
         }
@@ -309,6 +318,7 @@ public class StoryDatabaseHelper extends SQLiteOpenHelper {
             sv.put("title", story.getTitle());
             sv.put("author", story.getAuthor());
             sv.put("genre", story.getGenre());
+            sv.put("tags", story.getTags());
             sv.put("synopsis", story.getSynopsis());
             sv.put("is_favorite", story.isFavorite() ? 1 : 0);
             sv.put("updated_at", story.getUpdatedAt());

@@ -21,6 +21,7 @@ import { TocDrawer } from './TocDrawer';
 interface ReaderViewProps {
   story: Story;
   initialProgress?: ReadingProgress;
+  initialChapterIndex?: number;
   bookmarks: BookmarkItem[];
   preferences: ReaderPreferences;
   onUpdatePreferences: (next: ReaderPreferences) => void;
@@ -33,6 +34,7 @@ interface ReaderViewProps {
 export function ReaderView({
   story,
   initialProgress,
+  initialChapterIndex,
   bookmarks,
   preferences,
   onUpdatePreferences,
@@ -42,12 +44,16 @@ export function ReaderView({
   onBack,
 }: ReaderViewProps) {
   const safeInitialChapter = Math.min(
-    Math.max(0, initialProgress?.chapterIndex ?? 0),
+    Math.max(0, initialChapterIndex ?? initialProgress?.chapterIndex ?? 0),
     Math.max(0, story.chapters.length - 1)
   );
+  const startAtSavedScroll =
+    initialChapterIndex === undefined || initialChapterIndex === initialProgress?.chapterIndex;
 
   const [chapterIndex, setChapterIndex] = useState(safeInitialChapter);
-  const [scrollPercent, setScrollPercent] = useState(initialProgress?.scrollPercent ?? 0);
+  const [scrollPercent, setScrollPercent] = useState(
+    startAtSavedScroll ? initialProgress?.scrollPercent ?? 0 : 0
+  );
   const [pageIndex, setPageIndex] = useState(initialProgress?.pageIndex ?? 0);
   const [totalPages, setTotalPages] = useState(1);
   const [pageWidth, setPageWidth] = useState(360);
@@ -112,7 +118,7 @@ export function ReaderView({
     const el = scrollContainerRef.current;
     if (!el) return;
     const targetTop =
-      chapterIndex === safeInitialChapter && initialProgress
+      chapterIndex === safeInitialChapter && startAtSavedScroll && initialProgress
         ? ((el.scrollHeight - el.clientHeight) * Math.min(100, initialProgress.scrollPercent)) / 100
         : 0;
     el.scrollTop = Number.isFinite(targetTop) ? targetTop : 0;

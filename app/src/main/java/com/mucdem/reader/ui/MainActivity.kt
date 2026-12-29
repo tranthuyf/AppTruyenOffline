@@ -120,8 +120,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun openReader(story: Story) {
-        val intent = Intent(this, ReaderActivity::class.java)
-        intent.putExtra(ReaderActivity.EXTRA_STORY_ID, story.id)
+        val intent = Intent(this, StoryDetailActivity::class.java)
+        intent.putExtra(StoryDetailActivity.EXTRA_STORY_ID, story.id)
         startActivity(intent)
     }
 

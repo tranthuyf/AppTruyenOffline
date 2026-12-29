@@ -63,8 +63,15 @@ class ReaderActivity : AppCompatActivity() {
             return
         }
 
+        val requestedChapter = intent.getIntExtra(EXTRA_CHAPTER_INDEX, -1)
         val savedProgress = dbHelper.getProgress(storyId)
-        if (savedProgress != null) {
+        if (requestedChapter in chapters.indices) {
+            currentChapterIndex = requestedChapter
+            currentScrollPercent =
+                if (savedProgress != null && savedProgress.chapterIndex == requestedChapter)
+                    savedProgress.scrollPercent.coerceIn(0, 100)
+                else 0
+        } else if (savedProgress != null) {
             currentChapterIndex = savedProgress.chapterIndex.coerceIn(0, chapters.lastIndex)
             currentScrollPercent = savedProgress.scrollPercent.coerceIn(0, 100)
         }
@@ -381,5 +388,6 @@ class ReaderActivity : AppCompatActivity() {
 
     companion object {
         const val EXTRA_STORY_ID = "extra_story_id"
+        const val EXTRA_CHAPTER_INDEX = "extra_chapter_index"
     }
 }

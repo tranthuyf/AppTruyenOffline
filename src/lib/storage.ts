@@ -78,7 +78,13 @@ export async function loadStories(): Promise<Story[]> {
       return SAMPLE_STORIES;
     }
 
-    return items.sort((a, b) => b.updatedAt - a.updatedAt);
+    const hydrated = items.map((item) => {
+      if (item.tags && item.tags.length > 0) return item;
+      const sample = SAMPLE_STORIES.find((s) => s.id === item.id);
+      return sample?.tags ? { ...item, tags: sample.tags } : { ...item, tags: [item.genre] };
+    });
+
+    return hydrated.sort((a, b) => b.updatedAt - a.updatedAt);
   } catch {
     return readFallbackStories();
   }

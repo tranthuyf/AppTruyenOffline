@@ -26,30 +26,64 @@
                 android:src="@android:drawable/ic_media_previous" />
 
             <TextView
-                android:layout_width="wrap_content"
+                android:id="@+id/tvAddScreenTitle"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="6dp"
+                android:layout_weight="1"
                 android:fontFamily="serif"
-                android:text="Thêm truyện offline"
+                android:text="Thêm &amp; quản lý truyện"
                 android:textColor="@color/md_text"
-                android:textSize="22sp"
+                android:textSize="21sp"
                 android:textStyle="bold" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnResetNewStory"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:text="Tạo mới"
+                android:textSize="12sp"
+                android:visibility="gone" />
         </LinearLayout>
+
+        <!-- Posted stories list for Edit/Delete -->
+        <TextView
+            android:id="@+id/tvPostedHeading"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="Truyện đã đăng (0)"
+            android:textColor="@color/md_text"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:id="@+id/containerPostedStories"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:orientation="vertical" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginVertical="16dp"
+            android:background="@color/md_border" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnPickFile"
             style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="match_parent"
             android:layout_height="48dp"
-            android:layout_marginTop="16dp"
-            android:text="Chọn file .txt / .md từ điện thoại"
+            android:text="Nhập file .txt / .md từ điện thoại"
             app:cornerRadius="12dp" />
 
         <TextView
             android:id="@+id/tvImportStatus"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="6dp"
             android:text="Hỗ trợ tự động tách chương theo dòng bắt đầu bằng 'Chương 1', 'Hồi 1', 'Phần 1'..."
             android:textColor="@color/md_muted"
             android:textSize="12sp" />
@@ -58,7 +92,7 @@
             style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="14dp"
             android:hint="Tên truyện">
 
             <com.google.android.material.textfield.TextInputEditText
@@ -72,7 +106,7 @@
             style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="10dp"
             android:hint="Tác giả">
 
             <com.google.android.material.textfield.TextInputEditText
@@ -85,7 +119,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
+            android:layout_marginTop="12dp"
             android:text="Thể loại"
             android:textColor="@color/md_muted"
             android:textSize="12sp" />
@@ -93,15 +127,29 @@
         <Spinner
             android:id="@+id/spinnerGenre"
             android:layout_width="match_parent"
-            android:layout_height="48dp"
+            android:layout_height="46dp"
             android:layout_marginTop="4dp" />
 
         <com.google.android.material.textfield.TextInputLayout
             style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:hint="Giới thiệu ngắn (tùy chọn)">
+            android:layout_marginTop="10dp"
+            android:hint="Thẻ tag (ngăn cách bằng dấu phẩy)">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etTags"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="text" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:hint="Mô tả / giới thiệu truyện">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etSynopsis"
@@ -111,28 +159,46 @@
                 android:minLines="2" />
         </com.google.android.material.textfield.TextInputLayout>
 
-        <com.google.android.material.textfield.TextInputLayout
-            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+        <!-- Chapter Editors -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:hint="Nội dung truyện">
+            android:layout_marginTop="18dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etContent"
-                android:layout_width="match_parent"
+            <TextView
+                android:id="@+id/tvChapterEditorHeading"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:gravity="top"
-                android:inputType="textMultiLine"
-                android:minLines="8" />
-        </com.google.android.material.textfield.TextInputLayout>
+                android:layout_weight="1"
+                android:text="Các chương &amp; tiêu đề (1)"
+                android:textColor="@color/md_text"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAddChapterRow"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:text="+ Thêm chương"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/containerChapterEditors"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="vertical" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSaveStory"
             android:layout_width="match_parent"
             android:layout_height="52dp"
             android:layout_marginTop="20dp"
-            android:text="Lưu vào bộ nhớ offline"
+            android:text="Đăng truyện vào bộ nhớ offline"
             app:cornerRadius="12dp" />
 
     </LinearLayout>

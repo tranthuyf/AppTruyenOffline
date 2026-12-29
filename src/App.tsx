@@ -5,6 +5,7 @@ import { ImportStoryView } from './components/ImportStoryView';
 import { LibraryView } from './components/LibraryView';
 import { ProjectAuthorView } from './components/ProjectAuthorView';
 import { ReaderView } from './components/ReaderView';
+import { StoryDetailView } from './components/StoryDetailView';
 import { TopNav } from './components/TopNav';
 import {
   deleteStoryById,
@@ -35,7 +36,11 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<AppTab>('library');
   const [stories, setStories] = useState<Story[]>([]);
   const [loading, setLoading] = useState(true);
+  const [detailStoryId, setDetailStoryId] = useState<string | null>(null);
   const [activeStoryId, setActiveStoryId] = useState<string | null>(null);
+  const [activeChapterIndex, setActiveChapterIndex] = useState<number | undefined>(undefined);
+  const [editingStory, setEditingStory] = useState<Story | null>(null);
+  const [tagSearch, setTagSearch] = useState<string>('');
 
   const [preferences, setPreferences] = useState<ReaderPreferences>(() => loadPreferences());
   const [progressMap, setProgressMap] = useState<Record<string, ReadingProgress>>(() =>
@@ -76,6 +81,11 @@ export default function App() {
     };
   }, []);
 
+  const detailStory = useMemo(
+    () => stories.find((s) => s.id === detailStoryId) ?? null,
+    [stories, detailStoryId]
+  );
+
   const activeStory = useMemo(
     () => stories.find((s) => s.id === activeStoryId) ?? null,
     [stories, activeStoryId]
@@ -93,6 +103,14 @@ export default function App() {
     () => stories.reduce((acc, s) => acc + s.chapters.length, 0),
     [stories]
   );
+
+  const handleNavigate = useCallback((tab: AppTab) => {
+    setActiveTab(tab);
+    setDetailStoryId(null);
+    if (tab !== 'add') {
+      setEditingStory(null);
+    }
+  }, []);
 
   const handleUpdatePreferences = useCallback((next: ReaderPreferences) => {
     setPreferences(next);
@@ -140,13 +158,19 @@ export default function App() {
     void deleteStoryById(storyId);
     setStories((prev) => prev.filter((s) => s.id !== storyId));
     setActiveStoryId((prev) => (prev === storyId ? null : prev));
+    setDetailStoryId((prev) => (prev === storyId ? null : prev));
+    setEditingStory((prev) => (prev?.id === storyId ? null : prev));
   }, []);
 
-  const handleSaveNewStory = useCallback(async (story: Story) => {
+  const handleSaveStory = useCallback(async (story: Story) => {
     await saveStory(story);
-    setStories((prev) => [story, ...prev.filter((s) => s.id !== story.id)]);
+    setStories((prev) => {
+      const others = prev.filter((s) => s.id !== story.id);
+      return [story, ...others];
+    });
+    setEditingStory(null);
+    setDetailStoryId(story.id);
     setActiveTab('library');
-    setActiveStoryId(story.id);
   }, []);
 
   const handleRestoreSamples = useCallback(async () => {
@@ -159,6 +183,21 @@ export default function App() {
     saveAuthorProfile(next);
   }, []);
 
+  const handleOpenStoryDetail = useCallback((story: Story) => {
+    setDetailStoryId(story.id);
+  }, []);
+
+  const handleReadChapter = useCallback((storyId: string, chapterIndex: number) => {
+    setActiveChapterIndex(chapterIndex);
+    setActiveStoryId(storyId);
+  }, []);
+
+  const handleEditFromDetail = useCallback((story: Story) => {
+    setEditingStory(story);
+    setDetailStoryId(null);
+    setActiveTab('add');
+  }, []);
+
   const handleContinueReading = useCallback(() => {
     if (stories.length === 0) {
       setActiveTab('add');
@@ -167,11 +206,11 @@ export default function App() {
     const entries = Object.values(progressMap).sort((a, b) => b.lastReadAt - a.lastReadAt);
     for (const p of entries) {
       if (stories.some((s) => s.id === p.storyId)) {
-        setActiveStoryId(p.storyId);
+        setDetailStoryId(p.storyId);
         return;
       }
     }
-    setActiveStoryId(stories[0].id);
+    setDetailStoryId(stories[0].id);
   }, [stories, progressMap]);
 
   // Immersive full-screen Reader view
@@ -180,13 +219,17 @@ export default function App() {
       <ReaderView
         story={activeStory}
         initialProgress={progressMap[activeStory.id]}
+        initialChapterIndex={activeChapterIndex}
         bookmarks={bookmarks.filter((b) => b.storyId === activeStory.id)}
         preferences={preferences}
         onUpdatePreferences={handleUpdatePreferences}
         onSaveProgress={handleSaveProgress}
         onAddBookmark={handleAddBookmark}
         onDeleteBookmark={handleDeleteBookmark}
-        onBack={() => setActiveStoryId(null)}
+        onBack={() => {
+          setActiveStoryId(null);
+          setActiveChapterIndex(undefined);
+        }}
       />
     );
   }
@@ -195,7 +238,7 @@ export default function App() {
     <div className="min-h-screen flex flex-col bg-[#F8F8F6] text-[#17181C] dark:bg-[#0F1115] dark:text-[#E8E6E1] transition-colors duration-200">
       <TopNav
         activeTab={activeTab}
-        onNavigate={setActiveTab}
+        onNavigate={handleNavigate}
         onContinueReading={handleContinueReading}
         hasLastStory={Object.keys(progressMap).length > 0}
         appDarkMode={appDarkMode}
@@ -209,23 +252,52 @@ export default function App() {
               Đang mở thư viện ngoại tuyến...
             </p>
           </div>
+        ) : detailStory ? (
+          <StoryDetailView
+            story={detailStory}
+            progress={progressMap[detailStory.id]}
+            bookmarkCount={bookmarkCounts[detailStory.id] ?? 0}
+            onBack={() => setDetailStoryId(null)}
+            onReadChapter={(idx) => handleReadChapter(detailStory.id, idx)}
+            onToggleFavorite={() => handleToggleFavorite(detailStory.id)}
+            onEditStory={() => handleEditFromDetail(detailStory)}
+            onDeleteStory={() => handleDeleteStory(detailStory.id)}
+            onSelectTag={(tag) => {
+              setTagSearch(tag);
+              setDetailStoryId(null);
+              setActiveTab('library');
+            }}
+          />
         ) : activeTab === 'library' ? (
           <LibraryView
+            key={`lib-${tagSearch}`}
             stories={stories}
             progressMap={progressMap}
             bookmarkCounts={bookmarkCounts}
+            initialSearchQuery={tagSearch}
+            onClearInitialSearch={() => setTagSearch('')}
             appDarkMode={appDarkMode}
             onToggleDarkMode={() => setAppDarkMode((prev) => !prev)}
-            onOpenStory={(story) => setActiveStoryId(story.id)}
+            onOpenStory={handleOpenStoryDetail}
             onToggleFavorite={handleToggleFavorite}
             onDeleteStory={handleDeleteStory}
             onRestoreSamples={() => void handleRestoreSamples()}
-            onGoToAdd={() => setActiveTab('add')}
+            onGoToAdd={() => {
+              setEditingStory(null);
+              setActiveTab('add');
+            }}
           />
         ) : activeTab === 'add' ? (
           <ImportStoryView
-            onSaveStory={(story) => void handleSaveNewStory(story)}
-            onCancel={() => setActiveTab('library')}
+            stories={stories}
+            editingStory={editingStory}
+            onSelectEditStory={setEditingStory}
+            onDeleteStory={handleDeleteStory}
+            onSaveStory={(story) => void handleSaveStory(story)}
+            onCancel={() => {
+              setEditingStory(null);
+              setActiveTab('library');
+            }}
           />
         ) : activeTab === 'about' ? (
           <ProjectAuthorView
@@ -244,19 +316,19 @@ export default function App() {
       <footer className="hidden md:block border-t border-[#E4E4DF] dark:border-[#232833]">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-5 text-xs text-[#666C78] dark:text-[#8E96A4]">
           <span>
-            Mực Đêm · {authorProfile.fullName} · Phiên bản {authorProfile.projectVersion}
+            Mực Đêm · {authorProfile.fullName} ({authorProfile.studentId}) · {authorProfile.className}
           </span>
           <div className="flex items-center gap-5">
             <button
               type="button"
-              onClick={() => setActiveTab('about')}
+              onClick={() => handleNavigate('about')}
               className="hover:text-[#17181C] dark:hover:text-[#F0EEE9] cursor-pointer"
             >
               Thông tin tác giả &amp; dự án
             </button>
             <button
               type="button"
-              onClick={() => setActiveTab('export')}
+              onClick={() => handleNavigate('export')}
               className="hover:text-[#17181C] dark:hover:text-[#F0EEE9] cursor-pointer"
             >
               Hướng dẫn xuất APK
@@ -265,7 +337,7 @@ export default function App() {
         </div>
       </footer>
 
-      <BottomNav activeTab={activeTab} onNavigate={setActiveTab} />
+      <BottomNav activeTab={activeTab} onNavigate={handleNavigate} />
     </div>
   );
 }

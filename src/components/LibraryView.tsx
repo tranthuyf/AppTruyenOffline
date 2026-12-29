@@ -20,6 +20,8 @@ interface LibraryViewProps {
   stories: Story[];
   progressMap: Record<string, ReadingProgress>;
   bookmarkCounts: Record<string, number>;
+  initialSearchQuery?: string;
+  onClearInitialSearch?: () => void;
   appDarkMode: boolean;
   onToggleDarkMode: () => void;
   onOpenStory: (story: Story) => void;
@@ -33,6 +35,8 @@ export function LibraryView({
   stories,
   progressMap,
   bookmarkCounts,
+  initialSearchQuery = '',
+  onClearInitialSearch,
   appDarkMode,
   onToggleDarkMode,
   onOpenStory,
@@ -42,7 +46,7 @@ export function LibraryView({
   onGoToAdd,
 }: LibraryViewProps) {
   const isOnline = useOnlineStatus();
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState(initialSearchQuery);
   const [selectedGenre, setSelectedGenre] = useState<string>('Tất cả');
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
 
@@ -74,7 +78,8 @@ export function LibraryView({
         !q ||
         story.title.toLowerCase().includes(q) ||
         story.author.toLowerCase().includes(q) ||
-        story.genre.toLowerCase().includes(q);
+        story.genre.toLowerCase().includes(q) ||
+        (story.tags ?? []).some((t) => t.toLowerCase().includes(q));
       return matchGenre && matchSearch;
     });
   }, [stories, searchQuery, selectedGenre]);
@@ -258,8 +263,11 @@ export function LibraryView({
             <input
               type="search"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Tìm tên truyện, tác giả..."
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                if (onClearInitialSearch && initialSearchQuery) onClearInitialSearch();
+              }}
+              placeholder="Tìm tên truyện, tác giả, tag..."
               className="h-11 w-full rounded-xl border border-[#DEDED8] bg-white pl-10 pr-4 text-sm text-[#17181C] placeholder:text-[#7B818E] focus:border-[#1F4E5F] focus:outline-none focus:ring-2 focus:ring-[#1F4E5F]/15 dark:border-[#2B313E] dark:bg-[#181B22] dark:text-[#E8E6E1] dark:placeholder:text-[#6E7685] dark:focus:border-[#5FA8C0]"
             />
           </div>

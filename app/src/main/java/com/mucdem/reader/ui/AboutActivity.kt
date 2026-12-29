@@ -35,8 +35,9 @@ class AboutActivity : AppCompatActivity() {
         val profile = prefsManager.loadAuthorProfile()
         binding.tvAuthorName.text = profile.fullName
         binding.tvAuthorRole.text = profile.role
-        binding.tvAuthorPenName.text = profile.penName
-        binding.tvAuthorLocation.text = profile.location
+        binding.tvAuthorStudentId.text = profile.studentId
+        binding.tvAuthorClass.text = profile.className
+        binding.tvAuthorCourse.text = profile.courseName
         binding.tvAuthorEmail.text = profile.email
         binding.tvAuthorGithub.text = profile.githubUrl
         binding.tvAuthorBio.text = profile.bio
@@ -53,9 +54,10 @@ class AboutActivity : AppCompatActivity() {
         val dialogBinding = DialogEditAuthorBinding.inflate(LayoutInflater.from(this))
 
         dialogBinding.etFullName.setText(current.fullName)
-        dialogBinding.etPenName.setText(current.penName)
+        dialogBinding.etStudentId.setText(current.studentId)
+        dialogBinding.etClassName.setText(current.className)
+        dialogBinding.etCourseName.setText(current.courseName)
         dialogBinding.etRole.setText(current.role)
-        dialogBinding.etLocation.setText(current.location)
         dialogBinding.etEmail.setText(current.email)
         dialogBinding.etGithub.setText(current.githubUrl)
         dialogBinding.etBio.setText(current.bio)
@@ -67,9 +69,12 @@ class AboutActivity : AppCompatActivity() {
             .setPositiveButton("Lưu") { _, _ ->
                 val updated = AuthorProfile(
                     fullName = dialogBinding.etFullName.text?.toString()?.trim().orEmpty().ifEmpty { current.fullName },
-                    penName = dialogBinding.etPenName.text?.toString()?.trim().orEmpty(),
+                    studentId = dialogBinding.etStudentId.text?.toString()?.trim().orEmpty(),
+                    className = dialogBinding.etClassName.text?.toString()?.trim().orEmpty(),
+                    courseName = dialogBinding.etCourseName.text?.toString()?.trim().orEmpty(),
+                    penName = current.penName,
                     role = dialogBinding.etRole.text?.toString()?.trim().orEmpty(),
-                    location = dialogBinding.etLocation.text?.toString()?.trim().orEmpty(),
+                    location = current.location,
                     email = dialogBinding.etEmail.text?.toString()?.trim().orEmpty(),
                     githubUrl = dialogBinding.etGithub.text?.toString()?.trim().orEmpty(),
                     bio = dialogBinding.etBio.text?.toString()?.trim().orEmpty()

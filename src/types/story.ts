@@ -19,6 +19,7 @@ export interface Story {
   title: string;
   author: string;
   genre: string;
+  tags?: string[];
   synopsis: string;
   coverUrl?: string;
   coverTone: string;
@@ -63,6 +64,9 @@ export interface ReaderPreferences {
 
 export interface AuthorProfile {
   fullName: string;
+  studentId: string;
+  className: string;
+  courseName: string;
   penName: string;
   role: string;
   location: string;
@@ -88,14 +92,17 @@ export const DEFAULT_READER_PREFERENCES: ReaderPreferences = {
 };
 
 export const DEFAULT_AUTHOR_PROFILE: AuthorProfile = {
-  fullName: 'Trần Thùy',
+  fullName: 'Trần Thị Thùy',
+  studentId: 'K235480106070',
+  className: 'K59KTPK01',
+  courseName: 'Phát triển ứng dụng trên thiết bị di động',
   penName: 'Mực Đêm Studio',
-  role: 'Tác giả & Người phát triển dự án',
+  role: 'Sinh viên thực hiện & Tác giả dự án',
   location: 'Việt Nam',
   email: 'tranthuy0976863652@gmail.com',
   githubUrl: 'https://github.com/your-username/muc-dem-reader',
-  bio: 'Người yêu sách và phát triển ứng dụng đọc truyện offline tối giản, đề cao sự dễ chịu cho đôi mắt và trải nghiệm đọc liền mạch trên thiết bị Android.',
-  projectVersion: '1.0.0',
+  bio: 'Đồ án xây dựng ứng dụng đọc truyện offline trên Android với khả năng tùy chỉnh giao diện đọc linh hoạt, quản lý truyện đã đăng và lưu trữ hoàn toàn cục bộ trên thiết bị.',
+  projectVersion: '1.1.0',
   license: 'MIT',
 };
 

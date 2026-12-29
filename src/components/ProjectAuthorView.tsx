@@ -130,24 +130,29 @@ export function ProjectAuthorView({
             {editing ? (
               <form onSubmit={handleSave} className="mt-5 space-y-3.5">
                 <Field
-                  label="Họ và tên"
+                  label="Họ và tên tác giả"
                   value={draft.fullName}
                   onChange={(v) => setDraft({ ...draft, fullName: v })}
                 />
                 <Field
-                  label="Bút danh / Nhóm"
-                  value={draft.penName}
-                  onChange={(v) => setDraft({ ...draft, penName: v })}
+                  label="MSSV"
+                  value={draft.studentId}
+                  onChange={(v) => setDraft({ ...draft, studentId: v })}
+                />
+                <Field
+                  label="Lớp"
+                  value={draft.className}
+                  onChange={(v) => setDraft({ ...draft, className: v })}
+                />
+                <Field
+                  label="Học phần"
+                  value={draft.courseName}
+                  onChange={(v) => setDraft({ ...draft, courseName: v })}
                 />
                 <Field
                   label="Vai trò"
                   value={draft.role}
                   onChange={(v) => setDraft({ ...draft, role: v })}
-                />
-                <Field
-                  label="Khu vực"
-                  value={draft.location}
-                  onChange={(v) => setDraft({ ...draft, location: v })}
                 />
                 <Field
                   label="Email liên hệ"
@@ -194,18 +199,32 @@ export function ProjectAuthorView({
 
                 <dl className="mt-6 space-y-3 border-t border-[#ECECE6] pt-5 text-sm dark:border-[#232833]">
                   <div className="flex items-center justify-between gap-4">
-                    <dt className="text-[#5D636F] dark:text-[#9AA1AE]">Bút danh</dt>
-                    <dd className="font-medium text-[#17181C] dark:text-[#F0EEE9]">{profile.penName}</dd>
+                    <dt className="text-[#5D636F] dark:text-[#9AA1AE] shrink-0">MSSV</dt>
+                    <dd className="font-mono font-semibold text-[#17181C] dark:text-[#F0EEE9]">
+                      {profile.studentId}
+                    </dd>
                   </div>
                   <div className="flex items-center justify-between gap-4">
-                    <dt className="inline-flex items-center gap-1.5 text-[#5D636F] dark:text-[#9AA1AE]">
+                    <dt className="text-[#5D636F] dark:text-[#9AA1AE] shrink-0">Lớp</dt>
+                    <dd className="font-mono font-semibold text-[#17181C] dark:text-[#F0EEE9]">
+                      {profile.className}
+                    </dd>
+                  </div>
+                  <div className="flex items-start justify-between gap-4">
+                    <dt className="text-[#5D636F] dark:text-[#9AA1AE] shrink-0">Học phần</dt>
+                    <dd className="text-right font-medium text-[#17181C] dark:text-[#F0EEE9]">
+                      {profile.courseName}
+                    </dd>
+                  </div>
+                  <div className="flex items-center justify-between gap-4">
+                    <dt className="inline-flex items-center gap-1.5 text-[#5D636F] dark:text-[#9AA1AE] shrink-0">
                       <MapPin className="h-3.5 w-3.5" />
                       Khu vực
                     </dt>
                     <dd className="font-medium text-[#17181C] dark:text-[#F0EEE9]">{profile.location}</dd>
                   </div>
                   <div className="flex items-center justify-between gap-4">
-                    <dt className="inline-flex items-center gap-1.5 text-[#5D636F] dark:text-[#9AA1AE]">
+                    <dt className="inline-flex items-center gap-1.5 text-[#5D636F] dark:text-[#9AA1AE] shrink-0">
                       <Mail className="h-3.5 w-3.5" />
                       Email
                     </dt>
@@ -214,7 +233,7 @@ export function ProjectAuthorView({
                     </dd>
                   </div>
                   <div className="flex items-center justify-between gap-4">
-                    <dt className="text-[#5D636F] dark:text-[#9AA1AE]">Mã nguồn</dt>
+                    <dt className="text-[#5D636F] dark:text-[#9AA1AE] shrink-0">Mã nguồn</dt>
                     <dd className="truncate font-mono text-xs text-[#1F4E5F] dark:text-[#6EB5CC]">
                       {profile.githubUrl}
                     </dd>
@@ -222,7 +241,7 @@ export function ProjectAuthorView({
                 </dl>
 
                 <p className="mt-5 text-xs leading-relaxed text-[#6B7280] dark:text-[#8E96A4]">
-                  Bạn có thể chỉnh sửa trực tiếp tên, email và đường dẫn GitHub ngay trên trang này trước khi đóng gói thành file APK.
+                  Bạn có thể chỉnh sửa trực tiếp thông tin tác giả, MSSV, lớp, học phần và đường dẫn GitHub ngay trên trang này.
                 </p>
               </>
             )}

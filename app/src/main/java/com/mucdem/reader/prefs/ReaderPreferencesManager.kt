@@ -38,10 +38,16 @@ class ReaderPreferencesManager(context: Context) {
 
     fun loadAuthorProfile(): AuthorProfile {
         return AuthorProfile(
-            fullName = prefs.getString(KEY_AUTHOR_NAME, "Trần Thùy") ?: "Trần Thùy",
+            fullName = prefs.getString(KEY_AUTHOR_NAME, "Trần Thị Thùy") ?: "Trần Thị Thùy",
+            studentId = prefs.getString(KEY_AUTHOR_STUDENT_ID, "K235480106070") ?: "K235480106070",
+            className = prefs.getString(KEY_AUTHOR_CLASS, "K59KTPK01") ?: "K59KTPK01",
+            courseName = prefs.getString(
+                KEY_AUTHOR_COURSE,
+                "Phát triển ứng dụng trên thiết bị di động"
+            ) ?: "Phát triển ứng dụng trên thiết bị di động",
             penName = prefs.getString(KEY_AUTHOR_PEN, "Mực Đêm Studio") ?: "Mực Đêm Studio",
-            role = prefs.getString(KEY_AUTHOR_ROLE, "Tác giả & Người phát triển dự án")
-                ?: "Tác giả & Người phát triển dự án",
+            role = prefs.getString(KEY_AUTHOR_ROLE, "Sinh viên thực hiện & Tác giả dự án")
+                ?: "Sinh viên thực hiện & Tác giả dự án",
             location = prefs.getString(KEY_AUTHOR_LOCATION, "Việt Nam") ?: "Việt Nam",
             email = prefs.getString(KEY_AUTHOR_EMAIL, "tranthuy0976863652@gmail.com")
                 ?: "tranthuy0976863652@gmail.com",
@@ -51,7 +57,7 @@ class ReaderPreferencesManager(context: Context) {
             ) ?: "https://github.com/your-username/muc-dem-reader",
             bio = prefs.getString(
                 KEY_AUTHOR_BIO,
-                "Người yêu sách và phát triển ứng dụng đọc truyện offline tối giản bằng Kotlin và Java, hướng tới trải nghiệm đọc êm mắt và bền vững trên thiết bị Android."
+                "Đồ án xây dựng ứng dụng đọc truyện offline trên Android bằng Kotlin và Java, cho phép tùy chỉnh giao diện đọc linh hoạt và quản lý truyện đã đăng cục bộ."
             ) ?: ""
         )
     }
@@ -59,6 +65,9 @@ class ReaderPreferencesManager(context: Context) {
     fun saveAuthorProfile(profile: AuthorProfile) {
         prefs.edit()
             .putString(KEY_AUTHOR_NAME, profile.fullName)
+            .putString(KEY_AUTHOR_STUDENT_ID, profile.studentId)
+            .putString(KEY_AUTHOR_CLASS, profile.className)
+            .putString(KEY_AUTHOR_COURSE, profile.courseName)
             .putString(KEY_AUTHOR_PEN, profile.penName)
             .putString(KEY_AUTHOR_ROLE, profile.role)
             .putString(KEY_AUTHOR_LOCATION, profile.location)
@@ -79,6 +88,9 @@ class ReaderPreferencesManager(context: Context) {
         private const val KEY_JUSTIFY = "reader_justify"
 
         private const val KEY_AUTHOR_NAME = "author_name"
+        private const val KEY_AUTHOR_STUDENT_ID = "author_student_id"
+        private const val KEY_AUTHOR_CLASS = "author_class"
+        private const val KEY_AUTHOR_COURSE = "author_course"
         private const val KEY_AUTHOR_PEN = "author_pen"
         private const val KEY_AUTHOR_ROLE = "author_role"
         private const val KEY_AUTHOR_LOCATION = "author_location"

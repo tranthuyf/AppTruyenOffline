@@ -13,15 +13,31 @@
             android:id="@+id/etFullName"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Họ và tên"
+            android:hint="Họ và tên tác giả"
             android:inputType="textPersonName" />
 
         <EditText
-            android:id="@+id/etPenName"
+            android:id="@+id/etStudentId"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:hint="Bút danh / Nhóm"
+            android:hint="MSSV"
+            android:inputType="text" />
+
+        <EditText
+            android:id="@+id/etClassName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:hint="Lớp"
+            android:inputType="text" />
+
+        <EditText
+            android:id="@+id/etCourseName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:hint="Học phần"
             android:inputType="text" />
 
         <EditText
@@ -30,14 +46,6 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:hint="Vai trò"
-            android:inputType="text" />
-
-        <EditText
-            android:id="@+id/etLocation"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:hint="Khu vực"
             android:inputType="text" />
 
         <EditText

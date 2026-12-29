@@ -8,6 +8,7 @@ export const SAMPLE_STORIES: Story[] = [
     title: 'Bến Sông Mù Sương',
     author: 'Minh An',
     genre: 'Kỳ ảo',
+    tags: ['Kỳ ảo', 'Trữ tình', 'Hoàn thành', 'Miền Bắc'],
     synopsis:
       'Mỗi khi sương sớm phủ kín bến đò cổ, một chiếc thuyền giấy mang đèn lồng vàng lại ghé ngang chờ những bức thư chưa kịp gửi.',
     coverUrl: '/src/assets/images/cover_ben_song_mu_1798532349475.jpg',
@@ -62,6 +63,7 @@ Lâm ngoảnh đầu nhìn ra giữa dòng. Chiếc thuyền gỗ đã biến m�
     title: 'Tiệm Sách Cũ Góc Phố Đông',
     author: 'Hà Phương',
     genre: 'Đời thường',
+    tags: ['Đời thường', 'Chữa lành', 'Nhẹ nhàng', 'Tản văn'],
     synopsis:
       'Một góc phố yên tĩnh với những kệ sách gỗ chạm trần, tách trà chiều ấm và những mảnh giấy đánh dấu trang còn giữ nguyên nét chữ người xưa.',
     coverUrl: '/src/assets/images/cover_tiem_sach_cu_1798532350431.jpg',
@@ -102,6 +104,7 @@ Mưa ngớt, cô đặt cuốn sách lên bậu cửa, pha một ấm trà hoa c
     title: 'Thành Phố Thủy Tinh',
     author: 'Quốc Khánh',
     genre: 'Viễn tưởng',
+    tags: ['Viễn tưởng', 'Công nghệ', 'Tĩnh lặng', 'Truyện ngắn'],
     synopsis:
       'Giữa những cây cầu kính mờ sương của đô thị ven biển năm 2094, một kỹ sư bảo trì mạng ngoại tuyến tình cờ tìm thấy kho lưu trữ truyện viết tay của thế kỷ trước.',
     coverUrl: '/src/assets/images/cover_thanh_pho_thuy_tinh_1798532349914.jpg',
@@ -136,6 +139,7 @@ Sáng hôm sau, khi sương biển chưa kịp tan, Duy chia sẻ bản sao thư
     title: 'Đêm Tĩnh Kiếm Vũ Sơn',
     author: 'Lê Hoàng',
     genre: 'Kiếm hiệp',
+    tags: ['Kiếm hiệp', 'Cổ phong', 'Triết lý', 'Ngắn'],
     synopsis:
       'Trên đỉnh núi đá mây phủ, người giữ đình gỗ không dùng kiếm để phân thắng bại mà dùng từng chén trà nóng để hóa giải ân oán cũ.',
     coverUrl: '/src/assets/images/cover_kiem_vu_son_1798532351282.jpg',

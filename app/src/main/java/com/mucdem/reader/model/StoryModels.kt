@@ -16,7 +16,8 @@ data class Story(
     val synopsis: String,
     val isFavorite: Boolean = false,
     val updatedAt: Long = System.currentTimeMillis(),
-    val chapterCount: Int = 0
+    val chapterCount: Int = 0,
+    val tags: String = ""
 )
 
 data class BookmarkItem(
@@ -116,6 +117,9 @@ data class ReaderPreferences(
 
 data class AuthorProfile(
     val fullName: String,
+    val studentId: String,
+    val className: String,
+    val courseName: String,
     val penName: String,
     val role: String,
     val location: String,
