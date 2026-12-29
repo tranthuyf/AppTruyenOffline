@@ -1,97 +1,96 @@
-# Mực Đêm — Ứng dụng đọc truyện offline (Kotlin + Java / Android Studio)
+# Mực Đêm — Ứng dụng đọc truyện offline trên Android
 
-Ứng dụng đọc truyện chữ offline được xây dựng với **mã nguồn Android gốc viết bằng Kotlin & Java** (`app/src/main/...`) sẵn sàng mở trực tiếp bằng **Android Studio** để xuất file `.apk`, đồng thời kèm **bản xem trước web/PWA tương tác** (`src/`).
+<p align="center">
+  <img src="public/pwa-192x192.png" alt="Biểu tượng ứng dụng Mực Đêm" width="96" />
+</p>
 
-## Thông tin tác giả & học phần
-- **Tác giả:** Trần Thị Thùy
-- **MSSV:** `K235480106070`
-- **Lớp:** `K59KTPK01`
-- **Học phần:** Phát triển ứng dụng trên thiết bị di động
+## 1. Giới thiệu dự án
+
+- **Tên ứng dụng:** **Mực Đêm**
+- **Ý tưởng:** Xây dựng một ứng dụng đọc truyện chữ **hoạt động hoàn toàn offline** trên Android, giúp người đọc có thể mang theo và đọc truyện mọi lúc mọi nơi mà không phụ thuộc vào kết nối mạng hay bị gián đoạn bởi quảng cáo. Ứng dụng hướng đến cảm giác đọc êm mắt, gần gũi như trang sách giấy với khả năng tùy biến giao diện đọc linh hoạt và quản lý truyện cá nhân trực tiếp trên thiết bị.
+- **Nền tảng & công nghệ:**
+  - **Mã nguồn Android gốc** (`app/src/main/`): **Kotlin + Java**, giao diện **Material Components 3 + ViewBinding**, lưu trữ cục bộ bằng **SQLite** và **SharedPreferences**, mở và build trực tiếp bằng **Android Studio**.
+  - **Bản xem trước Web / PWA** (`src/`): **React + TypeScript + Tailwind CSS**, lưu offline bằng **IndexedDB** để trải nghiệm nhanh trên trình duyệt.
 - **Phiên bản hiện tại:** `1.2.0`
+- **Nhật ký phát triển chi tiết:** Xem tại [`nhatky.md`](nhatky.md).
 
 ---
 
-## Những tính năng đã làm được
+## 2. Thông tin tác giả
 
-### 1. Thư viện truyện offline
-- Tích hợp sẵn 4 truyện mẫu tiếng Việt kèm ảnh bìa, thẻ tag, mô tả và nhiều chương để đọc ngay không cần mạng.
-- Tìm kiếm theo tên truyện/tác giả, lọc theo thể loại và thẻ tag, đánh dấu truyện yêu thích.
-- Trang **Chi tiết truyện**: hiển thị ảnh bìa, tên truyện, tác giả, các thẻ tag (nhấn vào tag để lọc), phần mô tả và danh sách chương bên dưới — nhấn vào từng chương sẽ mở thẳng nội dung chương đó.
-
-### 2. Trình đọc truyện tùy chỉnh sâu
-- Hỗ trợ 4 chủ đề màu dịu mắt: **Sáng**, **Vàng dịu**, **Xám mắt**, **Đêm OLED**.
-- Tùy chỉnh phông chữ, cỡ chữ, giãn dòng, căn lề, độ sáng dịu mắt và chuyển chế độ đọc cuộn dọc / lật trang (trên bản web).
-- Tự động lưu vị trí/tiến độ đọc gần nhất, hỗ trợ **Mục lục chương** và **Dấu trang**.
-
-### 3. Thêm, quản lý & chỉnh sửa truyện nhanh
-- Hỗ trợ nhập file `.txt` / `.md` (UTF-8) từ bộ nhớ thiết bị và tự động tách chương tiếng Việt theo mẫu `Chương 1`, `Hồi 1`, `Phần 1`...
-- Danh sách **Truyện đã đăng** cho phép mở lại bất kỳ truyện nào để **Sửa** thông tin, thêm/bớt thẻ tag, chỉnh sửa chương hoặc **Xóa** truyện.
-- **Danh sách chương thu gọn**: mỗi chương chỉ hiển thị ngắn gọn trên một dòng (số chương, tiêu đề, số từ và đoạn xem trước ngắn) giúp cuộn nhanh ngay cả với truyện nhiều chương.
-- **Chỉnh sửa từng chương riêng lẻ**: nhấn trực tiếp vào một chương (hoặc nút **Sửa**) để mở hộp thoại chỉnh tiêu đề + nội dung của riêng chương đó và ấn **Lưu chương** ngay lập tức.
-
-### 4. Trang Thông tin tác giả & Dự án
-- Hiển thị đầy đủ thông tin sinh viên/tác giả (`Trần Thị Thùy`, MSSV `K235480106070`, Lớp `K59KTPK01`, Học phần `Phát triển ứng dụng trên thiết bị di động`), thống kê thư viện offline và cho phép chỉnh sửa hồ sơ tác giả trực tiếp trong ứng dụng.
+| Thông tin | Chi tiết |
+| --- | --- |
+| **Họ và tên** | Trần Thị Thùy |
+| **Mã sinh viên (MSSV)** | `K235480106070` |
+| **Lớp** | `K59KTPK01` |
+| **Học phần** | Phát triển ứng dụng trên thiết bị di động |
 
 ---
 
-## Nhật ký nâng cấp (Changelog)
+## 3. Chức năng chính
 
-### v1.2.0 — Tối ưu tốc độ tải/lưu truyện & sửa chương gọn nhẹ
-- **Tăng tốc nhập file và lưu truyện**: chuyển toàn bộ thao tác đọc file `.txt`/`.md`, tách chương và ghi SQLite sang luồng nền (`Executors.newSingleThreadExecutor()` trên Android); trên web tách chương bất đồng bộ không làm đứng giao diện kèm trạng thái đang xử lý.
-- **Lưu/xóa từng chương đơn lẻ trên SQLite**: bổ sung `upsertChapter(Chapter)` và `deleteChapterAndReindex(storyId, chapterId)` trong `StoryDatabaseHelper.java` để cập nhật ngay đúng 1 chương mà không phải ghi lại toàn bộ truyện.
-- **Thu gọn giao diện danh sách chương**: cập nhật `item_chapter_editor.xml` (Android) và `ImportStoryView.tsx` (Web) để hiển thị từng chương dạng dòng ngắn gọn gồm số thứ tự, tiêu đề, số từ, đoạn trích ngắn và nút Sửa/Xóa.
-- **Hộp thoại sửa riêng từng chương**: thêm `dialog_edit_chapter.xml` (Android) và hộp thoại chỉnh chương tập trung trên web — nhấn vào chương nào sửa chương đó và bấm **Lưu chương** để lưu ngay.
+### Thư viện & trang chi tiết truyện offline
+- Tích hợp sẵn **4 truyện mẫu tiếng Việt** kèm ảnh bìa, thẻ tag, phần mô tả và nhiều chương để đọc ngay khi không có mạng.
+- Tìm kiếm nhanh theo tên truyện/tác giả, lọc theo **thể loại** hoặc **thẻ tag**, đánh dấu truyện yêu thích và xóa truyện khi không cần.
+- Nhấn vào một truyện sẽ mở **Trang chi tiết truyện** hiển thị ảnh bìa, thông tin cơ bản, các thẻ tag, mô tả và danh sách chương bên dưới — nhấn vào từng chương để mở thẳng nội dung chương tương ứng.
 
-### v1.1.0 — Trang chi tiết truyện, quản lý truyện đã đăng & thông tin tác giả
-- **Thêm trang chi tiết truyện** (`StoryDetailActivity.kt` / `StoryDetailView.tsx`): hiển thị ảnh bìa, thông tin cơ bản, các thẻ tag, mô tả và danh sách chương; nhấn vào từng chương mở đúng nội dung chương tương ứng (`EXTRA_CHAPTER_INDEX`).
-- **Nâng cấp mục Thêm truyện**: bổ sung danh sách **Truyện đã đăng** để chọn sửa/xóa, hỗ trợ nhập **thẻ tag** (cột `tags` trong SQLite v2) và đặt **tiêu đề riêng cho từng chương**.
-- **Cập nhật thông tin tác giả & học phần**: hiển thị mặc định Trần Thị Thùy, MSSV `K235480106070`, Lớp `K59KTPK01`, Học phần `Phát triển ứng dụng trên thiết bị di động` trên cả Android và Web.
+### Trình đọc truyện tùy chỉnh giao diện
+- **4 chủ đề màu dịu mắt:** Sáng, Vàng dịu, Xám mắt, Đêm OLED.
+- Tùy chỉnh **phông chữ**, **cỡ chữ**, **giãn dòng**, **căn lề**, **độ sáng dịu mắt** và chế độ đọc **cuộn dọc / lật trang** (trên bản web).
+- Hỗ trợ **mục lục chương**, **đánh dấu trang (bookmark)** và tự động lưu tiến độ đọc gần nhất.
 
-### v1.0.0 — Phiên bản đầu tiên
-- Khởi tạo ứng dụng đọc truyện offline **Mực Đêm** với 4 truyện mẫu tiếng Việt.
-- Tích hợp trình đọc tùy chỉnh giao diện (4 chủ đề màu, phông chữ, cỡ chữ, giãn dòng, mục lục, dấu trang, tự lưu tiến độ).
-- Chuyển dự án sang cấu trúc **Android Studio gốc (Kotlin + Java + SQLite + Material Components 3)** kèm workflow GitHub Actions tự động xuất APK và bản xem trước Web/PWA.
+### Thêm, quản lý & chỉnh sửa truyện nhanh
+- Nhập file **`.txt` / `.md` (UTF-8)** từ bộ nhớ điện thoại và tự động tách chương tiếng Việt theo mẫu `Chương 1`, `Hồi 1`, `Phần 1`...
+- Danh sách **Truyện đã đăng** cho phép chọn lại bất kỳ truyện nào để sửa thông tin, thêm/bớt thẻ tag, chỉnh chương hoặc xóa truyện.
+- **Tối ưu tốc độ (v1.2.0):** Đọc file, tách chương và lưu dữ liệu chạy trên luồng nền (`Executors` trên Android, bất đồng bộ trên web); SQLite bổ sung `upsertChapter` và `deleteChapterAndReindex` để lưu từng chương ngay lập tức.
+- **Danh sách chương thu gọn & sửa từng chương:** Mỗi chương hiển thị gọn trên một dòng (số thứ tự, tiêu đề, số từ, đoạn trích ngắn); nhấn vào chương nào sẽ mở hộp thoại sửa riêng chương đó và ấn **Lưu chương**.
+
+### Trang Tác giả & Dự án
+- Hiển thị thông tin tác giả/sinh viên (`Trần Thị Thùy`, `K235480106070`, `K59KTPK01`, `Phát triển ứng dụng trên thiết bị di động`), thống kê số lượng truyện/chương trong máy và cho phép chỉnh sửa hồ sơ trực tiếp.
 
 ---
 
-## Mở và build file APK trực tiếp bằng Android Studio
-1. Push mã nguồn lên GitHub rồi `git clone` về máy tính (hoặc tải ZIP từ GitHub).
-2. Mở **Android Studio** → chọn **Open** → chọn thư mục gốc dự án (nơi chứa `settings.gradle.kts`, `build.gradle.kts` và thư mục `app/`).
-3. Đợi Android Studio tải Gradle 8.9 và đồng bộ dự án (`Sync Project with Gradle Files`).
-4. Chọn menu **Build → Build Bundle(s) / APK(s) → Build APK(s)**.
-5. File cài đặt nằm tại:
-   ```text
-   app/build/outputs/apk/debug/app-debug.apk
-   ```
+## 4. Nhật ký nâng cấp phiên bản
 
-## Tự động xuất file APK trên GitHub Actions
-File `.github/workflows/build-android-apk.yml` đã cấu hình sẵn **Java 17 + Android SDK + Gradle 8.9**:
-1. Push mã nguồn lên nhánh `main` trên GitHub.
-2. Mở tab **Actions** → chọn workflow **Build Android APK (Kotlin + Java)**.
-3. Sau khi build xong, tải artifact **`muc-dem-native-debug-apk`** và giải nén để lấy `app-debug.apk`.
+- **v1.0.0:** Khởi tạo ứng dụng đọc truyện offline Mực Đêm với 4 truyện mẫu tiếng Việt, trình đọc tùy chỉnh giao diện, mục lục, dấu trang, trang Tác giả & Dự án, mã nguồn Android Studio gốc (Kotlin + Java + SQLite) và workflow GitHub Actions.
+- **v1.1.0:** Thêm trang chi tiết truyện (ảnh bìa, tag, mô tả, bấm từng chương mở đúng nội dung), nâng cấp mục Thêm truyện (danh sách truyện đã đăng để sửa/xóa, thẻ tag, tiêu đề từng chương) và cập nhật đầy đủ thông tin sinh viên/tác giả.
+- **v1.2.0:** Tối ưu tốc độ tải/lưu truyện bằng xử lý nền và lưu từng chương đơn lẻ trên SQLite (`upsertChapter`, `deleteChapterAndReindex`), thu gọn danh sách chương thành từng dòng ngắn gọn, thêm hộp thoại sửa riêng từng chương và nút **Lưu chương**.
 
-## Cấu trúc mã nguồn Android (`app/src/main/`)
-- `java/com/mucdem/reader/data/StoryDatabaseHelper.java` — Cơ sở dữ liệu SQLite (Java, v2): bảng `stories` (kèm cột `tags`), `chapters`, `reading_progress`, `bookmarks`, hỗ trợ `upsertChapter` và `deleteChapterAndReindex` tốc độ cao.
-- `java/com/mucdem/reader/data/StoryFileImporter.java` — Tiện ích đọc file `.txt` / `.md` (UTF-8) từ bộ nhớ thiết bị và tự động tách chương tiếng Việt.
-- `java/com/mucdem/reader/model/StoryModels.kt` — Mô hình dữ liệu (`Story`, `Chapter`, `AuthorProfile` gồm MSSV/Lớp/Học phần), 4 chủ đề màu đọc và 3 kiểu chữ.
-- `java/com/mucdem/reader/prefs/ReaderPreferencesManager.kt` — Lưu cấu hình giao diện đọc và hồ sơ tác giả bằng `SharedPreferences`.
-- `java/com/mucdem/reader/ui/MainActivity.kt` & `StoryAdapter.kt` — Thư viện offline, tìm kiếm, lọc thể loại, yêu thích, mở trang chi tiết truyện.
-- `java/com/mucdem/reader/ui/StoryDetailActivity.kt` — Trang chi tiết truyện (ảnh bìa, thẻ tag, mô tả, sửa/xóa, danh sách chương bấm trực tiếp vào từng chương).
-- `java/com/mucdem/reader/ui/ReaderActivity.kt` — Trình đọc truyện toàn màn hình (nhận `EXTRA_CHAPTER_INDEX`), tự lưu tiến độ cuộn, mục lục, dấu trang, BottomSheet tùy chỉnh giao diện.
-- `java/com/mucdem/reader/ui/AddStoryActivity.kt` — Nhập truyện `.txt`/`.md` trên luồng nền (`Executors`), quản lý truyện đã đăng, danh sách chương thu gọn và hộp thoại sửa/lưu từng chương ngay lập tức.
-- `java/com/mucdem/reader/ui/AboutActivity.kt` — Trang **Thông tin tác giả & Dự án** (có hộp thoại sửa hồ sơ tác giả).
-- `res/layout/item_chapter_editor.xml` & `res/layout/dialog_edit_chapter.xml` — Giao diện dòng chương thu gọn và hộp thoại sửa riêng từng chương.
-- `res/layout/*.xml`, `res/values*/`, `res/menu/`, `res/mipmap-anydpi-v26/` — Toàn bộ giao diện Material Components 3 (hỗ trợ nền sáng/tối).
+---
 
-## Đưa mã nguồn lên GitHub
-```bash
-git init
-git add .
-git commit -m "Nang cap Muc Dem v1.2.0: tai chuong nhanh, sua tung chuong, cap nhat README"
-git branch -M main
-git remote add origin https://github.com/<ten-cua-ban>/<ten-repo>.git
-git push -u origin main
+## 5. Cấu trúc thư mục chính
+
+```text
+├── app/
+│   └── src/main/
+│       ├── java/com/mucdem/reader/
+│       │   ├── data/
+│       │   │   ├── StoryDatabaseHelper.java   # SQLite v2 (stories, chapters, reading_progress, bookmarks)
+│       │   │   └── StoryFileImporter.java     # Đọc .txt / .md UTF-8 và tách chương tiếng Việt
+│       │   ├── model/StoryModels.kt           # Model dữ liệu, chủ đề màu, kiểu chữ, AuthorProfile
+│       │   ├── prefs/ReaderPreferencesManager.kt
+│       │   └── ui/
+│       │       ├── MainActivity.kt            # Thư viện truyện offline
+│       │       ├── StoryAdapter.kt
+│       │       ├── StoryDetailActivity.kt     # Trang chi tiết truyện & danh sách chương
+│       │       ├── ReaderActivity.kt          # Trình đọc toàn màn hình & tùy chỉnh giao diện
+│       │       ├── AddStoryActivity.kt        # Nhập nền, quản lý truyện đã đăng & sửa từng chương
+│       │       └── AboutActivity.kt           # Trang Tác giả & Dự án
+│       └── res/layout/                        # Giao diện Material 3 (gồm item_chapter_editor.xml, dialog_edit_chapter.xml)
+├── docs/images/                               # Ảnh chụp màn hình quá trình làm & build
+├── src/                                       # Bản xem trước web / PWA (React + TypeScript)
+├── .github/workflows/build-android-apk.yml    # Tự động build APK trên GitHub Actions
+├── nhatky.md                                  # Nhật ký quá trình từ ý tưởng đến sản phẩm
+└── README.md
 ```
 
-## Bản xem trước web / PWA
-Thư mục `src/` giữ nguyên bản xem trước web tương tác (`npm run dev` / `npm run build`) đồng bộ đầy đủ tính năng với bản Android gốc, hỗ trợ lưu offline bằng IndexedDB.
+---
+
+## 6. Cách mở bằng Android Studio và xuất file APK
+
+1. Clone hoặc tải dự án từ GitHub về máy tính.
+2. Mở **Android Studio → Open** → chọn thư mục gốc của dự án (nơi có `settings.gradle.kts`, `build.gradle.kts` và thư mục `app/`).
+3. Nếu gặp lỗi `Incompatible Gradle JVM version` (do máy dùng JDK 25), bấm **`Apply compatible Gradle JDK configuration and sync`** hoặc vào **Settings → Build, Execution, Deployment → Build Tools → Gradle → Gradle JDK** chọn **JDK 17** (hoặc **JDK 21**) → **OK** → **Sync Project with Gradle Files**.
+4. Chạy thử trực tiếp bằng nút **▶ Run** hoặc xuất file cài đặt tại **Build → Build Bundle(s) / APK(s) → Build APK(s)** (`app/build/outputs/apk/debug/app-debug.apk`).
+
+Ngoài ra, dự án có sẵn workflow GitHub Actions **Build Android APK (Kotlin + Java)** (`.github/workflows/build-android-apk.yml`) tự động xuất artifact `muc-dem-native-debug-apk` khi push lên nhánh `main`.
